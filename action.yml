@@ -1,0 +1,79 @@
+name: "Setup pgveil CLI & PR Schema Drift Gate"
+author: "THINK AI S.R.L."
+description: "Installs the static pgveil CLI (Linux/Windows/macOS), verifies SHA256SUMS/PGP integrity, and optionally enforces fail-closed PII schema drift checks (Exit Code 10) in Pull Requests."
+
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  version:
+    description: "pgveil CLI release tag to install (e.g. 'v1.8.0' or '1.8.0'). Pinning an exact version is recommended for reproducible CI builds."
+    required: false
+    default: "v1.8.0"
+
+  releases-repo:
+    description: "GitHub owner/repository hosting signed pgveil binary releases and SHA256SUMS."
+    required: false
+    default: "thinkai-srl/pgveil-releases"
+
+  github-token:
+    description: "Optional GitHub token used only when resolving 'latest' via GitHub API to avoid unauthenticated rate limits."
+    required: false
+    default: ""
+
+  verify-pgp:
+    description: "Verify SHA256SUMS.asc OpenPGP signature using gpg when available on the runner ('true' or 'false')."
+    required: false
+    default: "false"
+
+  pgp-public-key-url:
+    description: "URL to the official THINK AI S.R.L. OpenPGP public signing key (used when verify-pgp is 'true')."
+    required: false
+    default: "https://pgveil.com/.well-known/pgp-key.txt"
+
+  pgp-expected-fingerprint:
+    description: "Optional expected OpenPGP primary fingerprint (hex, no spaces) enforced when verify-pgp is 'true'."
+    required: false
+    default: ""
+
+  run-diff-schema:
+    description: "Run 'pgveil diff-schema' offline PR gate immediately after installation ('true' or 'false')."
+    required: false
+    default: "false"
+
+  policy-path:
+    description: "Path to declarative masking.yaml policy file (used when run-diff-schema is 'true')."
+    required: false
+    default: "./masking.yaml"
+
+  ddl-path:
+    description: "Path to SQL DDL schema or migration file/directory for offline PR drift validation (zero DB connection required)."
+    required: false
+    default: ""
+
+  sarif-out:
+    description: "Optional output file path for SARIF 2.1.0 report (e.g. './pgveil-drift.sarif') for GitHub Security / Code Scanning upload."
+    required: false
+    default: ""
+
+  working-directory:
+    description: "Working directory when executing optional diff-schema check."
+    required: false
+    default: "."
+
+outputs:
+  version:
+    description: "Resolved pgveil CLI version installed (e.g. 'v1.8.0')."
+  binary-path:
+    description: "Absolute path to the verified pgveil executable."
+  sha256:
+    description: "Verified SHA-256 digest of the downloaded release archive."
+  diff-exit-code:
+    description: "Exit code returned by 'pgveil diff-schema' (0 = clean, 10 = StrictPIIGuard unmapped PII drift; empty if skipped)."
+  sarif-path:
+    description: "Resolved path to generated SARIF report if sarif-out was configured."
+
+runs:
+  using: "node20"
+  main: "src/setup.mjs"
