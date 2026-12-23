@@ -1,6 +1,6 @@
 name: "Setup pgveil CLI & PR Schema Drift Gate"
 author: "THINK AI S.R.L."
-description: "Installs the static pgveil CLI (Linux/Windows/macOS), verifies SHA256SUMS/PGP integrity, and optionally enforces fail-closed PII schema drift checks (Exit Code 10) in Pull Requests."
+description: "Install & verify pgveil CLI (SHA256/PGP) and run optional fail-closed PII schema drift PR gates (exit 10)."
 
 branding:
   icon: "shield"
