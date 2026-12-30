@@ -1,6 +1,6 @@
 # `thinkai-srl/setup-pgveil`
 
-Official zero-dependency GitHub Action for installing the static **pgveil CLI** (`v1.8.0` default) on Linux, Windows, and macOS runners (`x64` / `arm64`), verifying `SHA256SUMS` (and optional OpenPGP `SHA256SUMS.asc`), and optionally enforcing fail-closed **StrictPIIGuard** Pull Request schema drift gates (**Exit Code 10**) with **SARIF 2.1.0** output.
+Official zero-dependency GitHub Action for installing the static **pgveil CLI** (`v1.8.4` default) on Linux, Windows, and macOS runners (`x64` / `arm64`), verifying `SHA256SUMS` (and optional OpenPGP `SHA256SUMS.asc`), and optionally enforcing fail-closed **StrictPIIGuard** Pull Request schema drift gates (**Exit Code 10**) with **SARIF 2.1.0** output.
 
 ## Security & Supply-Chain Design
 
@@ -43,7 +43,7 @@ jobs:
         id: pgveil_gate
         uses: thinkai-srl/setup-pgveil@v1
         with:
-          version: "v1.8.0"
+          version: "v1.8.4"
           run-diff-schema: "true"
           ddl-path: "./migrations/schema.sql"
           policy-path: "./masking.yaml"
@@ -82,10 +82,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup verified pgveil v1.8.0
+      - name: Setup verified pgveil v1.8.4
         uses: thinkai-srl/setup-pgveil@v1
         with:
-          version: "v1.8.0"
+          version: "v1.8.4"
           verify-pgp: "true"
 
       - name: Sync & mask subset in-VPC + verify Ed25519 receipt offline
@@ -116,7 +116,7 @@ jobs:
 
 | Input | Default | Description |
 | --- | --- | --- |
-| `version` | `v1.8.0` | pgveil CLI release tag (`v1.8.0`, `1.8.0`, or `latest`). Pin an exact tag for reproducible CI builds. |
+| `version` | `v1.8.4` | pgveil CLI release tag (`v1.8.4`, `1.8.4`, or `latest`). Pin an exact tag for reproducible CI builds. |
 | `releases-repo` | `thinkai-srl/pgveil-releases` | GitHub `owner/repo` hosting signed release archives and `SHA256SUMS`. |
 | `github-token` | `""` | Optional token used only when resolving `latest` via GitHub API. |
 | `verify-pgp` | `"false"` | Set `"true"` to verify `SHA256SUMS.asc` via `gpg`. |
@@ -132,7 +132,7 @@ jobs:
 
 | Output | Description |
 | --- | --- |
-| `version` | Resolved pgveil CLI tag installed (e.g. `v1.8.0`). |
+| `version` | Resolved pgveil CLI tag installed (e.g. `v1.8.4`). |
 | `binary-path` | Absolute path to the verified `pgveil` / `pgveil.exe` executable. |
 | `sha256` | Verified SHA-256 digest of the downloaded release archive. |
 | `diff-exit-code` | Exit code from `pgveil diff-schema` (`0` = clean, `10` = StrictPIIGuard unmapped PII drift; empty if skipped). |
@@ -154,13 +154,13 @@ jobs:
 This repository contains zero npm dependencies (`action.yml`, `src/setup.mjs`, `README.md`, `LICENSE`) and requires no `ncc` bundle or committed `node_modules`.
 
 ```bash
-git tag -a v1.0.0 -m "Release setup-pgveil v1.0.0 (pgveil CLI v1.8.0 default)"
-git tag -fa v1 -m "Update v1 major tag to v1.0.0"
-git push origin v1.0.0
+git tag -a v1.0.2 -m "Release setup-pgveil v1.0.2 (pgveil CLI v1.8.4 default)"
+git tag -fa v1 -m "Update v1 major tag to v1.0.2"
+git push origin v1.0.2
 git push --force-with-lease origin v1
 ```
 
-Then create a GitHub Release on `v1.0.0` and check **"Publish this Action to the GitHub Marketplace"** under **Security** + **Code Quality**.
+Then create a GitHub Release on `v1.0.2` and check **"Publish this Action to the GitHub Marketplace"** under **Security** + **Code Quality**.
 
 ## License
 
