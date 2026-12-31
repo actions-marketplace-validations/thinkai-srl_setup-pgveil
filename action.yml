@@ -8,9 +8,9 @@ branding:
 
 inputs:
   version:
-    description: "pgveil CLI release tag to install (e.g. 'v1.8.0' or '1.8.0'). Pinning an exact version is recommended for reproducible CI builds."
+    description: "pgveil CLI release tag to install (e.g. 'v1.8.4' or '1.8.4'). Pinning an exact version is recommended for reproducible CI builds."
     required: false
-    default: "v1.8.0"
+    default: "v1.8.4"
 
   releases-repo:
     description: "GitHub owner/repository hosting signed pgveil binary releases and SHA256SUMS."
@@ -64,7 +64,7 @@ inputs:
 
 outputs:
   version:
-    description: "Resolved pgveil CLI version installed (e.g. 'v1.8.0')."
+    description: "Resolved pgveil CLI version installed (e.g. 'v1.8.4')."
   binary-path:
     description: "Absolute path to the verified pgveil executable."
   sha256:
