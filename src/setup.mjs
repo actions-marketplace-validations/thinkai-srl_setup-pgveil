@@ -143,7 +143,7 @@ async function resolveReleaseTag(rawVersion, repoSlug, githubToken) {
     const clean = rawVersion.startsWith("v") ? rawVersion : `v${rawVersion}`;
     if (!/^v\d+\.\d+\.\d+(-[A-Za-z0-9.]+)?$/.test(clean)) {
       throw new Error(
-        `Invalid version tag '${rawVersion}'. Expected semantic version such as 'v1.8.0'.`
+        `Invalid version tag '${rawVersion}'. Expected semantic version such as 'v1.8.4'.`
       );
     }
     return clean;
@@ -346,7 +346,7 @@ async function run() {
   maskSecret(process.env.PGVEIL_API_KEY);
   maskSecret(process.env.PGVEIL_HMAC_SECRET);
 
-  const rawVersion = getInput("version", "v1.8.0");
+  const rawVersion = getInput("version", "v1.8.4");
   const repoSlug = validateRepoSlug(getInput("releases-repo", "thinkai-srl/pgveil-releases"));
   const githubToken = getInput("github-token", process.env.GITHUB_TOKEN || "");
   const verifyPgp = getInput("verify-pgp", "false").toLowerCase() === "true";
